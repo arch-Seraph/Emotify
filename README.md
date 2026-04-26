@@ -1,42 +1,69 @@
-# Emoji Prediction using LSTM
+# Emotify — Text to Emoji Predictor
 
-## Overview
-This project builds a text-to-emoji prediction model using an **LSTM (Long Short-Term Memory)** neural network. Given a sentence as input, the model predicts the most appropriate emoji by learning semantic patterns and sequence dependencies in the text.
+A deep learning model that predicts the most fitting emoji for a given piece of text, built with an LSTM neural network in Keras/TensorFlow.
 
-## Features
-* **Text Vectorization:** Converts raw text into numerical sequences using tokenization.
-* **Sequence Handling:** Uses padding to manage variable-length inputs.
-* **Deep Learning:** Leverages an LSTM architecture to understand context.
-* **Classification:** Outputs emoji predictions using Softmax classification.
-* **Robustness:** Handles unseen words with Out-Of-Vocabulary (OOV) token support.
+---
 
-## Tech Stack
-* **Language:** Python
-* **Deep Learning:** TensorFlow / Keras
-* **Data Manipulation:** NumPy, Pandas
+## Dataset
 
-## Dataset Format
-The dataset used here was from kaggle.
-The model expects a CSV file with the following structure:
+**File:** `archive/emoji_dataset_stage1.csv`
 
-| input | output |
-| :--- | :--- |
-| "I listen to music" | 🎵 |
-| "She plays a melody" | 🎵 |
-| "They hear a song" | 🎵 |
-| "We enjoy the tune" | 🎵 |
+The dataset consists of text inputs paired with corresponding emoji labels, used to train a sequence classification model.
 
-> **Note:** Ensure the dataset is saved in **UTF-8** encoding to properly support emoji characters.
-
-## Data Preprocessing
-1. **Text Cleaning:** Convert all text to lowercase and remove punctuation.
-2. **Tokenization:** Map words to unique integers using the `Tokenizer` class.
-3. **Padding:** Use `pad_sequences` to ensure all input vectors have the same length.
-4. **Label Encoding:** Emojis are mapped to integers and then converted to **One-Hot Encoded** vectors for categorical cross-entropy loss.
+---
 
 ## Model Architecture
-The model follows a sequential bottleneck design:
-* **Embedding Layer:** Converts word integers into dense vectors of fixed size.
-* **LSTM Layer:** Captures long-term dependencies and sequence context.
-* **Dense (ReLU):** A fully connected layer for intermediate feature learning.
-* **Dense (Softmax):** Final output layer providing a probability distribution across all emoji classes.
+
+| Layer | Details |
+|---|---|
+| `Embedding` | input_dim = vocab size, output_dim = 64 |
+| `LSTM` | 64 units |
+| `Dense` | 32 units, ReLU activation |
+| `Dense` (output) | N units (one per emoji class), Softmax activation |
+
+- **Loss:** Categorical Crossentropy  
+- **Optimizer:** Adam  
+- **Epochs:** 100 | **Batch Size:** 64
+
+---
+
+## Pipeline
+
+1. **Load** dataset from CSV
+2. **Clean text** — lowercase, remove non-alpha characters, strip stopwords (NLTK)
+3. **Encode labels** — map each unique emoji to an integer index
+4. **Tokenize & pad** input sequences
+5. **Train** the LSTM model
+6. **Predict** — input a sentence, get an emoji back
+
+---
+
+## Example
+
+```python
+test_text = ["Im so happy"]
+# → Predicted emoji: 😊
+```
+
+---
+
+## Tech Stack
+
+| Library | Purpose |
+|---|---|
+| `tensorflow` / `keras` | Model building and training |
+| `pandas` / `numpy` | Data handling |
+| `nltk` | Stopword removal |
+| `re` | Text cleaning |
+
+---
+
+## Getting Started
+
+```bash
+git clone https://github.com/arch-Seraph/emotify.git
+cd emotify
+pip install tensorflow pandas numpy nltk
+```
+
+Place your dataset at `archive/emoji_dataset_stage1.csv`, then open `emotify.ipynb` in Jupyter and run all cells.
